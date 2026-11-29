@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Lowtide Carbon">
+  <rect width="32" height="32" rx="7" fill="#0F2A33"/>
+  <path d="M4.5 11.5 C10 11.5 11.5 23 16 23 C20.5 23 22 11.5 27.5 11.5" fill="none" stroke="#6CC7CC" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="16" cy="23" r="2.7" fill="#E39B2D"/>
+</svg>
