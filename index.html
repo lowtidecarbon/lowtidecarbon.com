@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lowtide Carbon: grid carbon intensity and emission factors API</title>
+  <meta name="description" content="Lowtide Carbon is a self-serve API for hourly EU grid carbon intensity and activity-based emission factors, for developers building climate and ESG software.">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">Lowtide <span>Carbon</span></a>
+    <nav>
+      <a href="#product">Product</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#policies">Billing &amp; policies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Carbon data for developers, by the hour.</h1>
+      <p class="lead">Lowtide Carbon is a self-serve REST API for <strong>hourly grid carbon intensity across EU countries</strong> and <strong>activity-based emission factors</strong>. Use it to schedule workloads for when the grid is cleanest, estimate emissions in your product, or report Scope 2 numbers, all with an API key and nothing to negotiate.</p>
+      <a class="btn" href="#pricing">See plans</a>
+    </div>
+  </div>
+
+  <section id="product">
+    <div class="wrap">
+      <h2>What the API does</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Grid carbon intensity</h3>
+          <p>The latest hour, history and a 48-hour forecast of gCO₂e/kWh for each EU country and bidding zone, giving direct (Scope 2) and lifecycle values plus the renewable share.</p>
+        </div>
+        <div class="card">
+          <h3>Emission factors</h3>
+          <p>Versioned emission factors for fuels, electricity, transport and more, taken from official public datasets. Every value carries its source and year.</p>
+        </div>
+        <div class="card">
+          <h3>Estimates</h3>
+          <p>Send up to 100 activities in one request and get kgCO₂e back for each line and in total. Each line names the factor it used, so every number can be traced.</p>
+        </div>
+      </div>
+
+      <h3>Example</h3>
+<pre><code>curl https://api.lowtidecarbon.dev/v1/grid/intensity/latest?zone=DE \
+  -H "Authorization: Bearer $LOWTIDE_API_KEY"
+
+{
+  "data": {
+    "datetime": "2026-11-29T13:00:00Z",
+    "zone": "DE",
+    "basis": "production",
+    "carbon_intensity_direct": 312,
+    "carbon_intensity_lifecycle": 356,
+    "unit": "gCO2e/kWh",
+    "renewable_share": 0.54,
+    "status": "measured"
+  },
+  "meta": { "api_version": "v1", "request_id": "…" },
+  "sources": [ … ]
+}</code></pre>
+      <p class="note">Data comes from official open sources such as SMARD (Bundesnetzagentur), Ember, UK DESNZ, ADEME and the US EPA. Every response lists the sources, licences and attribution behind its numbers.</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Pricing</h2>
+      <p>Simple prepaid monthly plans. One request uses one credit, and an estimate uses one credit per activity line. When a plan's credits run out, requests are refused until the next period or an upgrade, so there are no surprise bills.</p>
+      <table>
+        <thead>
+          <tr><th>Plan</th><th>Price / month</th><th>Credits / month</th><th>Rate limit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Free</td><td>€0</td><td>1,000</td><td>10 requests/min</td></tr>
+          <tr><td>Pro</td><td>€29</td><td>25,000</td><td>120 requests/min</td></tr>
+          <tr><td>Business</td><td>€149</td><td>300,000</td><td>600 requests/min</td></tr>
+          <tr><td>Enterprise</td><td colspan="3">Custom volume and terms. <a href="mailto:support@lowtidecarbon.com?subject=Enterprise%20plan">Contact us</a>.</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Prices are in euros, exclusive of VAT. Plans are sold to businesses only. Commercial use is allowed on every plan, including Free. EU business customers with a valid VAT ID are invoiced under the reverse-charge procedure.</p>
+      <p>To get an API key, email <a href="mailto:support@lowtidecarbon.com?subject=API%20key">support@lowtidecarbon.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="policies">
+    <div class="wrap">
+      <h2>Billing &amp; policies</h2>
+
+      <h3>Who you pay</h3>
+      <p>Paid plans are sold through Stripe Managed Payments. Our reseller, <strong>Link (Stripe)</strong>, acts as merchant of record and handles payment, invoicing and VAT. Card statements show <code>LINK.COM*</code>.</p>
+
+      <h3>Cancellation</h3>
+      <p>You can cancel a paid plan at any time. The cancellation takes effect at the end of the current billing period. Until then you keep your credits and rate limit, and afterwards your key moves to the Free plan. Downgrades work the same way. Upgrades take effect immediately and are prorated.</p>
+
+      <h3>Refunds</h3>
+      <p>If you are not happy with a new paid subscription, email <a href="mailto:support@lowtidecarbon.com?subject=Refund%20request">support@lowtidecarbon.com</a> within 14 days of the first payment and we will refund it in full. Renewals are not refunded, except for billing errors or a prolonged outage of the API on our side. Approved refunds are issued by Link (Stripe) to the original payment method.</p>
+
+      <h3>Disputes</h3>
+      <p>If a charge looks wrong, please contact us first at <a href="mailto:support@lowtidecarbon.com">support@lowtidecarbon.com</a> and we will reply within two business days. As merchant of record, Link (Stripe) handles payment disputes and chargebacks, and you can also reach their support through <a href="https://support.link.com">support.link.com</a>.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <p>Support, billing and questions: <a href="mailto:support@lowtidecarbon.com">support@lowtidecarbon.com</a><br>
+      General enquiries: <a href="mailto:info@lowtidecarbon.com">info@lowtidecarbon.com</a><br>
+      Legal: <a href="mailto:legal@lowtidecarbon.com">legal@lowtidecarbon.com</a> · Privacy: <a href="mailto:privacy@lowtidecarbon.com">privacy@lowtidecarbon.com</a></p>
+      <p>Postal address and the operator's details are in the <a href="/impressum.html">Impressum</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz / Privacy</a>
+    <span>© 2026 Lowtide Carbon</span>
+  </div>
+</footer>
+</body>
+</html>
